@@ -1,0 +1,7 @@
+I'd be happy to help you with your questions about the Sigma web development course.
+
+You asked where CSS is taught in the course? 
+
+In Video 14, we introduce CSS and explain its importance. We talk about how HTML is like the body of a car and CSS is like the paint job, decoration, designs, and all those extra details that make it look nice and functional.
+
+Would you like to know more about how much content is covered in this video?
