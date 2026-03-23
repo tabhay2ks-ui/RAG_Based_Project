@@ -24,7 +24,7 @@ def inference(prompt):
     # print(response)
     return response
 
-df = joblib.load('embeddings.joblib')
+df = joblib.load('New_embeddings.joblib')
 
 
 incoming_query = input("Ask a Question: ")
