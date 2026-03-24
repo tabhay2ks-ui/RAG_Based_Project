@@ -1,40 +1,140 @@
-# How to use this RAG AI Teaching assistant on your own data
-## Step 1 - Collect your videos
-Move all the video file to the videos folder
+# 📚 RAG-Based AI Teaching Assistant
 
-## Step 2 - Convert to mp3
-convert all the video file to mp3 by running video_to_mp3
+> A Retrieval-Augmented Generation (RAG) system that enables semantic search and question answering over video lecture content using local LLMs.
 
-## Step 3 - Convert mp3 to json
-convert all the mp3 file to json by running mp3_to_json
+---
 
-## Step 4 - Convert the json files to vectors
-Use the preprocess_json to convert the json files to a dataframe with embeddings and save it as a joblib pickle
+## 🚀 Overview
 
-For better result, Reduce the number of chunkng by mergeing the chunks using merge_chunks.
+This project builds an AI assistant that helps users **query and learn from video lectures** without manually searching through them.
 
-## Step 5 - Prompt generation and feeding to LLM
-Read the joblib file and load it into the memory. Then create a relevent prompt as per the user quary and feed it to the LLM
+It works by:
+- Converting videos → text  
+- Creating embeddings  
+- Retrieving relevant content  
+- Generating answers using an LLM  
 
-# Conclusion
-This project successfully demonstrates the integration of Local LLMs (Ollama/Llama 3.2) with RAG (Retrieval-Augmented Generation) to create a specialized search engine for educational video content. By indexing the first 18 videos of the Sigma Web Development course, the system eliminates the need for manual scrubbing through timelines. This architecture proves that high-performance, private, and cost-effective AI assistants can be built using open-source tools to enhance the learning experience of comprehensive bootcamps like The Ultimate Job Ready Data Science course.
+---
 
-# 🚀 Future Improvements & Scalability
-To transition this project from a local prototype to a production-grade educational tool, the following enhancements are planned:
-1. Advanced Model Integration (GPT-5)
-    While Llama 3.2 provides excellent local performance, integrating next-generation frontier models like OpenAI’s GPT-5 will significantly enhance the system's reasoning capabilities. This will allow for:
-    Deeper conceptual explanations of complex Web Development topics.
-    Better handling of nuanced queries that span multiple video lessons.
-2. Persistent Vector Database Scaling
-    To move beyond the initial 18 videos, the project will implement a dedicated Vector Database (such as ChromaDB, Pinecone, or Milvus). This will enable:
-    Efficient indexing of hundreds of hours of video content.
-    Metadata filtering to allow users to search by specific course modules or difficulty levels.
-    Persistent storage, ensuring the system doesn't need to re-index files on every session.
-3. Real-Time Response Streaming
-    To optimize the user experience and reduce perceived latency, Server-Sent Events (SSE) or OpenAI’s Streaming API will be implemented. This allows:
-    Near-instant feedback as the model generates text word-by-word.
-    A more fluid, conversational feel that mimics modern AI interfaces.
-4. Interactive Web Interface
-    Transitioning from a terminal-based or backend-only system to a full-stack application by:
-    Dedicated UI: Developing a React or Next.js dashboard where users can query the Sigma Web Development syllabus visually.
-    Website Integration: Embedding the RAG-based search tool directly into an existing learning management system (LMS) or portfolio site for easier access.
+## 🧠 Pipeline
+
+Videos → Audio → Transcripts → Chunks → Embeddings  
+        ↓  
+    Vector Storage  
+        ↓  
+User Query → Similarity Search → Context → LLM → Answer  
+
+---
+
+## ⚙️ Features
+
+- Semantic search over video content  
+- Local LLM support (Ollama / Llama)  
+- Fast retrieval using embeddings  
+- Fully offline and privacy-friendly  
+
+---
+
+## 🛠️ Tech Stack
+
+- Python  
+- Ollama (Llama 3.2)  
+- Whisper (Speech-to-Text)  
+- Sentence Transformers (Embeddings)  
+- Joblib (Storage)  
+- FFmpeg  
+
+---
+
+## 📂 Project Structure
+
+videos/        # Input videos  
+mp3/           # Extracted audio  
+json/          # Transcripts  
+embeddings/    # Vector data  
+scripts/       # Processing scripts  
+main.py        # Main RAG pipeline  
+
+---
+
+## ▶️ Getting Started
+
+### 1. Clone the repo
+git clone https://github.com/tabhay2ks-ui/RAG_Based_Project.git  
+cd RAG_Based_Project  
+
+### 2. Install dependencies
+pip install -r requirements.txt  
+
+### 3. Add videos
+Place your video files in:  
+videos/  
+
+---
+
+## ⚡ Run the Pipeline
+
+### Step 1: Convert videos to audio
+python video_to_mp3.py  
+
+### Step 2: Convert audio to text
+python mp3_to_json.py  
+
+### Step 3: Generate embeddings
+python preprocess_json.py  
+
+### Step 4: Run the assistant
+python main.py  
+
+---
+
+## 💬 Example
+
+Query:  
+What are semantic tags in HTML?
+
+Response:  
+Semantic tags are HTML elements that describe their meaning clearly...  
+Examples: <header>, <article>, <footer>  
+
+Source: Video 11  
+
+---
+
+## 🚧 Limitations
+
+- CLI-based interface  
+- Limited dataset  
+- Uses Joblib instead of scalable vector DB  
+
+---
+
+## 🚀 Future Improvements
+
+- Add web UI (React / Streamlit)  
+- Use vector databases (ChromaDB, Pinecone)  
+- Improve LLM with cloud APIs  
+- Add real-time streaming responses  
+
+---
+
+## 🎯 Use Cases
+
+- AI assistant for courses  
+- Educational search engines  
+- YouTube lecture summarization  
+- Personal knowledge base  
+
+---
+
+## 📜 License
+
+MIT License  
+
+---
+
+## ⭐ Support
+
+If you like this project:
+- Star ⭐ the repo  
+- Share it  
